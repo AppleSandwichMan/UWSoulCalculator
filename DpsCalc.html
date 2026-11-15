@@ -838,7 +838,7 @@
                 
                 if (window.Items["Mask"]["Upgraded"].value) {
                     window.Items["Mask"].New.base = {"damage": 700000, "cooldown": 42, "uses": 1, "hits": 5},
-                    window.Items["Mask"].options.AddSpecial = true;
+                    window.Items["Mask"].options.addAllSpecials = true;
 
                     console.log(window.Items["Mask"]);
                     UpdateSpecialItem("Mask",
@@ -853,10 +853,10 @@
                     );
                 } else {
                     window.Items["Mask"].New.base = {"damage": 1400000, "cooldown": 15, "uses": 1, "hits": 1}
-                    window.Items["Mask"].options.AddSpecial = false;
-                    UpdateSpecialItem("Mask",
-                        1400000 + R * 350 + tp * 1.15 + tr*10 + 100*Attack,
-                    );
+                    window.Items["Mask"].options.addAllSpecials = false;
+                    console.log(window.Items["Mask"]);
+                    UpdateSpecialItem("Mask", 1400000 + R * 350 + tp * 1.15 + tr*10 + 100*Attack, 0,0);
+                    UpdateSpecialItem("Mask",null,1,0);
                 }
 
                 UpdateSpecialItem("AnormalBroom",
