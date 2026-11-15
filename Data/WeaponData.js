@@ -1198,7 +1198,7 @@ window.Items = {
                 "hits": 1
             }
         ],
-        {hideSpecial:true,AddSpecial:false,addAllSpecials:true,variables:{"Upgraded":{
+        {hideSpecial:true,AddSpecial:false,addAllSpecials:false,variables:{"Upgraded":{
             type:"Bool",
             value:false,
             method(checked) {
