@@ -680,12 +680,12 @@ window.Items = {
             {
                 name:"Dagger",
                 damage:0,
-                hits:0.5,
-                uses:1,
-                cooldown:0.9,
+                hits:1,
+                uses:11,
+                cooldown:1.8,
             }
         ],
-        {addAllSpecials:true,variables:{"Shard Black":{
+        {addAllSpecials:false,variables:{"Shard Black":{
             type:"Bool",
             value:false,
             method(checked) {
@@ -1070,6 +1070,67 @@ window.Items = {
         ],
         {AddSpecial:false}
     ),
+    "Stormbringer": new Item(
+        "Stormbringer",
+        "Description: Brings despair equal in power to it's user.",
+        {"damage": 200000, "cooldown": 1.1, "uses": 13, "hits": 1},
+        [
+            {
+                name: "Melee Special",
+                damage: 240000,
+                hits: 3,
+                uses: 1,
+                cooldown: 15
+            },
+            {
+                name: "Ranged",
+                damage: 660000/18,
+                hits: 18,
+                uses: 13,
+                cooldown: 15
+            }
+        ],
+        {AddSpecial:true,variables:{ "Doombringer Equipped":{
+            type:"Bool",
+            value:false,
+            method(check) {
+                this.value = check;
+                UpdateStuff();
+            }
+        }}}
+    ),
+    "JollyShard": new Item(
+        "Jolly Shard",
+        "Description: It shapes into a Jolly Weapon. You charge a swing, making your next attack have 2.5x(3.5x True Reset) range and 5.33(10.33x True Reset) AoE Damage (20 second CD).",
+        {"damage": 1000, "cooldown":0.9,"uses":22,"hits":1},
+        [
+            {
+                name:"Swoon",
+                damage:300000*5.33,
+                hits:1,
+                uses:1,
+                cooldown:20,
+            },
+            {
+                name:"Dagger",
+                damage:0,
+                hits:1,
+                uses:11,
+                cooldown:1.8,
+            }
+        ],
+        {addAllSpecials:false,variables:{"Shard Black":{
+            type:"Bool",
+            value:false,
+            method(checked) {
+                var eTitle = document.getElementById("Expanded Jolly Shard").querySelector(".ETitle");
+                eTitle.children[1].innerText = (checked ? "Jolly Shard (Shard Black)" : "Jolly Shard");
+                this.value = checked;
+
+                UpdateStuff();
+            }
+        }}}
+    ),
     "TwistedRoots": new Item(
         "Twisted Roots",
         "Description: Launch vines forward, stunning and damaging reached Enemies for 1.5 seconds. Jumping: Launch yourself at the nearest Enemy, hitting them if near enough. (Distance is just a estimate, likely not accurate)",
@@ -1392,16 +1453,28 @@ window.Items = {
             }
         }}}
     ),
+    "ShockBand": new Item(
+        "Shock Band",
+        "Description: Enemies in a 20 radius range will be shocked. (20s CD)",
+        {"damage": 500000, "cooldown": 10, "uses": 1, "hits": 1},
+        []
+    ),
+    "PetalMantle": new Item(
+        "Petal Mantle",
+        "Description: Usingt a weapon spends 25 Energy for an extra spinning slash that hits enemies around you. Using any food spends 50 Energy, heals you 10% and makes you Invincible for 1s.",
+        {"damage": 100000, "cooldown": 25, "uses": 1, "hits": 1},
+        []
+    ),
     "WintersCurse": new Item(
         "Winter's Curse",
         "Description: Cold.. so cold.. no one can survive, not even the light... Every 10 seconds, a hand will grip the nearest enemy.",
         {"damage": 400300, "cooldown": 10, "uses": 1, "hits": 1},
         []
     ),
-    "ShockBand": new Item(
-        "Shock Band",
-        "Description: Enemies in a 20 radius range will be shocked. (20s CD)",
-        {"damage": 500000, "cooldown": 10, "uses": 1, "hits": 1},
+    "FestivalBamboo": new Item(
+        "Festival Bamboo",
+        "Description: A festival bamboo stick. Swing it like a sword, it snaps on the first hit and heals you.",
+        {"damage": 100000, "cooldown": 20, "uses": 1, "hits": 1},
         []
     ),
     "JackPumpkin": new Item(
@@ -1468,7 +1541,7 @@ window.Skills = {
         "Flower",
         "Description: The more Flowers you have, the more abilities you gain. (Add up the dps, really depends on what you do)",
         {
-            damage: 300000/1.1,
+            damage: 100000/1.1,
             cooldown:13,
             hits:1,
             uses:1

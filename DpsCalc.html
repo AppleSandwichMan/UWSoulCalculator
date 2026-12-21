@@ -76,7 +76,7 @@
         <h style="font-size:2.3rem;font-family:Determination;color:white; ">TP:</h><input id="TP" onchange="clamp_ish(this, 100000)" class="dpsInput" type="number" value="0"></input>
         <h style="font-size:2.3rem;font-family:Determination;color:white;">Levels:</h><input id="Levels" onchange="clamp_ish(this, 50000,1)" class="dpsInput" type="number" value="1"></input>
         <h style="font-size:2.3rem;font-family:Determination;color:white;"><br>Attack:</h><input id="Attack" onchange="clamp_ish(this, 50000)" class="dpsInput" type="number" value="0"></input>
-        <h style="font-size:2.3rem;font-family:Determination;color:white;">Boosts:<input id="Boosts" onchange="clamp_ish(this, 300)" class="dpsInput" type="number" value="0"></input>%</h>
+        <h style="font-size:2.3rem;font-family:Determination;color:white;">Boosts:<input id="Boosts" onchange="clamp_ish(this, 500)" class="dpsInput" type="number" value="0"></input>%</h>
     </div>
     
     <p style="margin-top:5%">
@@ -638,20 +638,13 @@
                 UpdateSpecialItem("EndoHead",
                     525000 + (tp + tr*2.5 + 250*R) + 100*Attack,
                 );
+
                 UpdateSpecialItem("BlackShard", null,
-                    0, (300000+generalDamageAddition) * (tr == 0? (5 + 1/3) : (10 + 1/3))
+                    0, (300000 + (window.Items["BlackShard"]["Shard Black"].value ? 50000 : 0)) * (tr == 0 ? 5.33 : 10.33) + generalDamageAddition
                 );
-                if (window.Items["BlackShard"]["Shard Black"].value) {
-                    UpdateSpecialItem("BlackShard", 350000 + generalDamageAddition,
-                        1,
-                        340000 + generalDamageAddition
-                    );
-                } else {
-                    UpdateSpecialItem("BlackShard", null,
-                        1,
-                        0, 
-                    );
-                }
+                UpdateSpecialItem("BlackShard", 300000 + ((window.Items["BlackShard"]["Shard Black"].value) ? 50000 : 0) + generalDamageAddition,
+                1, 
+                (window.Items["BlackShard"]["Shard Black"].value) ? 300000 + (tr != 0 ? 50000 : 0) + 250 * R + tp : 0 );
                 
                 UpdateSpecialItem("EpicEye",
                     45000+(0.3*tp)+(200*R) + 100*Attack,
@@ -708,31 +701,31 @@
                     2000 + clamp(L,0,6000)*42 + generalDamageAddition,
                 );
                 
-                if (L <= 6000) {
-                    var baseDamage = L*50 + 200000+generalDamageAddition;
-                    UpdateSpecialItem("Doombringer",
-                        baseDamage,
-                        0,
-                        baseDamage*1.2,
-                    );
-                    UpdateSpecialItem("Doombringer",
-                        null,
-                        1,
-                        baseDamage*12.9/18,
-                    );
-                } else {
-                    var baseDamage = (L-6000)*50/4.5 + 500000+generalDamageAddition + 9*tr;
-                    UpdateSpecialItem("Doombringer",
-                        baseDamage,
-                        0,
-                        baseDamage*1.2,
-                    );
-                    UpdateSpecialItem("Doombringer",
-                        null,
-                        1,
-                        baseDamage*12.9/18,
-                    );
-                }
+                //Doombringer and Stormbringer
+                var baseDamage;
+                if (L <= 6000) { baseDamage = L*50 + 200000+generalDamageAddition; }
+                else { var baseDamage = (L-6000)*50/4.5 + 500000+generalDamageAddition + 9*tr; }
+                var stormbringerSpecial = (window.Items["Stormbringer"]["Doombringer Equipped"].value) ? [0,0] : [baseDamage*1.2, baseDamage*12.9/18];
+                UpdateSpecialItem("Doombringer",
+                    baseDamage,
+                    0,
+                    baseDamage*1.2,
+                );
+                UpdateSpecialItem("Doombringer",
+                    null,
+                    1,
+                    baseDamage*12.9/18,
+                );
+                UpdateSpecialItem("Stormbringer",
+                    baseDamage,
+                    0,
+                    stormbringerSpecial[0],
+                );
+                UpdateSpecialItem("Stormbringer",
+                    null,
+                    1,
+                    stormbringerSpecial[1],
+                );
 
                 UpdateSpecialItem("HammerofGratitude",
                     10000+50*Math.min(L,20000)+2*tp+800*R+5*tr+30000*window.Items["HammerofGratitude"]["Gifts"].value + 100*Attack,
@@ -797,6 +790,15 @@
                     window.Items["TwistedRoots"].New.base.cooldown = 24;
                     window.Items["TwistedRoots"].New.specials[0].cooldown = 24;
                 }
+                console.log((1000 + 20 * Math.min(L,19950)));
+                UpdateSpecialItem("JollyShard", null,
+                    0, ((1000 + 20 * Math.min(L,19950)) + (window.Items["JollyShard"]["Shard Black"].value ? 50000 : 0)) * (tr == 0 ? 5.33 : 10.33) + generalDamageAddition
+                );
+                UpdateSpecialItem("JollyShard", (1000 + 20 * Math.min(L,19950)) + ((window.Items["JollyShard"]["Shard Black"].value) ? 50000 : 0) + generalDamageAddition,
+                    1, 
+                    (window.Items["JollyShard"]["Shard Black"].value) ? 300000 + (tr != 0 ? 50000 : 0) + 250 * R + tp : 0
+                );
+
                 let TwistedDamage = 17500 + 30*tr + 250*R + tp; let percent = 1 + 0.6*(window.Items["TwistedRoots"]["Distance"].value - 4)/46;
                 UpdateSpecialItem("TwistedRoots",
                     TwistedDamage,
@@ -840,7 +842,6 @@
                     window.Items["Mask"].New.base = {"damage": 700000, "cooldown": 42, "uses": 1, "hits": 5},
                     window.Items["Mask"].options.addAllSpecials = true;
 
-                    console.log(window.Items["Mask"]);
                     UpdateSpecialItem("Mask",
                         (700000+(tr*15)+(R*250 + tp*0.625) + 100*Attack),
                         0,
@@ -854,7 +855,6 @@
                 } else {
                     window.Items["Mask"].New.base = {"damage": 1400000, "cooldown": 15, "uses": 1, "hits": 1}
                     window.Items["Mask"].options.addAllSpecials = false;
-                    console.log(window.Items["Mask"]);
                     UpdateSpecialItem("Mask", 1400000 + R * 350 + tp * 1.15 + tr*10 + 100*Attack, 0,0);
                     UpdateSpecialItem("Mask",null,1,0);
                 }
@@ -1007,11 +1007,11 @@
             
             //manual calculations
             //Flower
-            var base = (300000 + 200000 * Skills.Flower["Upgrades"].value) * (1+Damage/10) + 250 * R + tr + tp + 100*Attack;
-            var aqua = (2500 + 2500 * Skills.Flower["Upgrades"].value) * (1+Damage/10) + 250 * R + tr + tp + 100*Attack;
-            var yellow = (75000 + 150000 * Skills.Flower["Upgrades"].value) * (1+Damage/10) + 250 * R + tr + tp + 100*Attack;
-            var orange = base + (100000 + 175000 * Skills.Flower["Upgrades"].value) * (1+Damage/10) + 3750 * R + 10*tr + tp + 100*Attack;
-            
+            var base = (100000 + 132000 * Skills.Flower["Upgrades"].value) * (1+Damage/10) + 250 * R + tr + tp + 100*Attack;
+            var aqua = (2500 + 1650 * Skills.Flower["Upgrades"].value) * (1+Damage/10) + 250 * R + tr + tp + 100*Attack;
+            var yellow = (75000 + 99000 * Skills.Flower["Upgrades"].value) * (1+Damage/10) + 250 * R + tr + tp + 100*Attack;
+            var orange = (100000 + 115500 * Skills.Flower["Upgrades"].value) * (1+Damage/10) + 2750 * R + 10*tr + tp + 100*Attack;
+
             if (Skills.Flower["Flowery Fused"].value) {
                 Skills.Flower.New.base.cooldown = 3.25*3;
                 Skills.Flower.New.specials[0].cooldown = 3.25*3;
@@ -1071,8 +1071,8 @@
             updateSkill(Skills.RoaringKnight);
 
             //Flowery
-            var omega = (Skills.Flowery["Omega Form"].value) ? 1.22 : 1;
-            var jaromage = (1000000 * (1 + Damage/10) + 3750 * R + 10*tr + tp + 100*Attack) *(Boost/100 + 1);
+            var omega = (Skills.Flowery["Omega Form"].value) ? 1.224 : 1;
+            var jaromage = (750000 * (1 + Damage/10) + 3750 * R + 10*tr + tp + 100*Attack) *(Boost/100 + 1);
             var omegaWait;
             //General attacks
             if (Skills.Flowery["Flower Fused"].value) {
@@ -1085,14 +1085,14 @@
                 Skills.Flowery.New.base.cooldown = 4;
                 Skills.Flowery.New.specials[0].cooldown = 12;
                 Skills.Flowery.New.base.damage = jaromage;
-                Skills.Flowery.New.specials[0].damage = jaromage * 0.233;
+                Skills.Flowery.New.specials[0].damage = jaromage * 0.2206;
                 omegaWait = 64;
             }
 
             //Aerial attack
             if (Skills.Flowery["Omega Form"].value) {
                 Skills.Flowery.New.specials[1].cooldown = 2.5 * 4 + omegaWait;
-                Skills.Flowery.New.specials[1].damage = 100000 + 1.07*tp + (1 + 2/3)*tr + 500*R + 100 * Attack;
+                Skills.Flowery.New.specials[1].damage = 73333 + (1/3) + 1.07*tp + (1 + 2/3)*tr + 500*R + 100 * Attack;
                 Skills.Flowery.New.specials[1].hits = 80;
                 
                 //takes omegaWait time to get omega form back, and you can hit about every half second (kinda)
@@ -1102,7 +1102,7 @@
 
             } else {
                 Skills.Flowery.New.specials[1].cooldown = Skills.Flowery["Aerial Hit Interval"].value;
-                Skills.Flowery.New.specials[1].damage = 800000 + 1.2*tp + 3*tr + 1000*R + 100 * Attack;
+                Skills.Flowery.New.specials[1].damage = 500000 + 1.2*tp + 3*tr + 1000*R + 100 * Attack;
                 Skills.Flowery.New.specials[1].hits = 1;
                 Skills.Flowery.New.base.hits = 1;
             }
