@@ -1012,15 +1012,13 @@
             var yellow = (75000 + 99000 * Skills.Flower["Upgrades"].value) * (1+Damage/10) + 250 * R + tr + tp + 100*Attack;
             var orange = (100000 + 115500 * Skills.Flower["Upgrades"].value) * (1+Damage/10) + 2750 * R + 10*tr + tp + 100*Attack;
 
-            var chargeTime = 4.5;
-            var orangeCooldown = 10; // Inconsistent bruh
+            var chargeTime = (Skills.Flower["Flowery Fused"].value ? 3.25 : 4) + (6 - Reload) * 0.2;
+            var orangeCooldown = chargeTime * 2.2;;  // Inconsistent bruh
 
-            var mult = Skills.Flower["Flowery Fused"].value ? 3.25 / 4 : 1;
-
-            Skills.Flower.New.base.cooldown = chargeTime * 3 * mult;
-            Skills.Flower.New.specials[0].cooldown = chargeTime * 3 * mult;
-            Skills.Flower.New.specials[1].cooldown = orangeCooldown * mult;
-            Skills.Flower.New.specials[2].cooldown = chargeTime * 3 * mult;
+            Skills.Flower.New.base.cooldown = chargeTime * 3;
+            Skills.Flower.New.specials[0].cooldown = chargeTime * 3;
+            Skills.Flower.New.specials[1].cooldown = orangeCooldown;
+            Skills.Flower.New.specials[2].cooldown = chargeTime * 3;
 
             Skills.Flower.New.base.damage = base * (Boost/100 + 1);
             Skills.Flower.New.specials[0].damage = aqua * (Boost/100 + 1);
